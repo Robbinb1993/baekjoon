@@ -28,18 +28,33 @@ My C++ solutions for [Baekjoon Online Judge](https://www.acmicpc.net/).
 <details>
 <summary>Browse solutions by topic</summary>
 
-These tags describe the approaches used in this repository. A solution can appear under more than one topic.
+These tags reflect the techniques used here. A solution can appear under more than one topic.
 
+- **BFS:** [3197](3197_swan_lake.cc)
+- **Binary lifting:** [13511](13511_tree_and_queries_2.cc)
 - **Binary search:** [9373](9373_getting_through.cc)
-- **Bit manipulation:** [1006](1006_choragi_the_invader.cc), [1648](1648_grid_fill.cc), [17071](17071_hide_and_seek_5.cc)
+- **Bitmask DP:** [1006](1006_choragi_the_invader.cc), [1648](1648_grid_fill.cc)
+- **Bitset:** [17071](17071_hide_and_seek_5.cc)
 - **Constructive algorithms:** [2873](2873_rollercoaster.cc)
-- **Data structures:** [2336](2336_excellent_students.cc), [3015](3015_oasis_reunion.cc), [3197](3197_swan_lake.cc), [10167](10167_gold_mines.cc), [15678](15678_yonsei_aqua_park.cc), [16993](16993_maximum_subarray_sum_queries.cc)
+- **Convex hull trick:** [13263](13263_sawing_trees.cc)
+- **Coordinate compression:** [10167](10167_gold_mines.cc)
+- **DFS:** [5719](5719_almost_shortest_path.cc), [9373](9373_getting_through.cc)
+- **Dijkstra:** [5719](5719_almost_shortest_path.cc), [13308](13308_gas_stations.cc)
+- **Disjoint set union (DSU):** [3197](3197_swan_lake.cc)
+- **Dominance queries:** [2336](2336_excellent_students.cc)
 - **Dynamic programming:** [1006](1006_choragi_the_invader.cc), [1648](1648_grid_fill.cc), [1693](1693_tree_coloring.cc), [13263](13263_sawing_trees.cc), [15678](15678_yonsei_aqua_park.cc)
+- **Floyd–Warshall:** [1602](1602_fugitive_monkey.cc)
 - **Geometry:** [2887](2887_svemir.cc), [9373](9373_getting_through.cc)
-- **Graphs:** [1420](1420_dont_go_to_school.cc), [1602](1602_fugitive_monkey.cc), [2887](2887_svemir.cc), [3197](3197_swan_lake.cc), [5719](5719_almost_shortest_path.cc), [9373](9373_getting_through.cc), [13308](13308_gas_stations.cc)
-- **Offline queries:** [8462](8462_to_power_of_an_array.cc)
+- **Lowest common ancestor (LCA):** [13511](13511_tree_and_queries_2.cc)
+- **Max flow / min cut:** [1420](1420_dont_go_to_school.cc)
+- **Maximum subarray:** [10167](10167_gold_mines.cc), [16993](16993_maximum_subarray_sum_queries.cc)
+- **Minimum spanning tree:** [2887](2887_svemir.cc)
+- **Mo's algorithm:** [8462](8462_to_power_of_an_array.cc)
+- **Monotonic deque:** [15678](15678_yonsei_aqua_park.cc)
+- **Monotonic stack:** [3015](3015_oasis_reunion.cc)
+- **Segment tree:** [2336](2336_excellent_students.cc), [10167](10167_gold_mines.cc), [16993](16993_maximum_subarray_sum_queries.cc)
 - **Simulation:** [17071](17071_hide_and_seek_5.cc)
-- **Trees:** [1693](1693_tree_coloring.cc), [13511](13511_tree_and_queries_2.cc)
+- **Tree DP:** [1693](1693_tree_coloring.cc)
 
 </details>
 
