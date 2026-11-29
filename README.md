@@ -20,7 +20,7 @@ My C++ solutions for [Baekjoon Online Judge](https://www.acmicpc.net/).
 | [9249](https://acmicpc.net/problem/9249) | [Longest Common Substring](9249_longest_common_substring.cc) | **Suffix tree** to find the deepest node with suffixes from both strings | `O(n)` |
 | [9373](https://acmicpc.net/problem/9373) | [Getting Through](9373_getting_through.cc) | **Binary search + DFS** to check whether obstacles connect both walls | `O((n + 1)² log(w/ε))` |
 | [10167](https://acmicpc.net/problem/10167) | [Gold Mines](10167_gold_mines.cc) | **Segment tree** for the best x-interval while adding mines in increasing y order from each fixed lower y-bound | `O(n² log n)` |
-| [11479](https://acmicpc.net/problem/11479) | [Distinct Substrings 2](11479_number_of_distinct_substrings_2.cc) | **Suffix tree** to sum edge lengths, excluding the terminator | `O(n)` |
+| [11479](https://acmicpc.net/problem/11479) | [Distinct Substrings 2](11479_number_of_distinct_substrings_2.cc) | **Suffix tree** to count distinct substrings from edge lengths | `O(n)` |
 | [13263](https://acmicpc.net/problem/13263) | [Sawing Trees](13263_sawing_trees.cc) | **DP + monotone convex hull trick** for minimum cutting cost | `O(n)` |
 | [13308](https://acmicpc.net/problem/13308) | [Gas Stations](13308_gas_stations.cc) | **Dijkstra** over (city, cheapest fuel price so far), with price limit P | `O(nP + mP log(mP))` |
 | [13511](https://acmicpc.net/problem/13511) | [Tree and Queries 2](13511_tree_and_queries_2.cc) | **Binary lifting** for path distances and k-th vertices | `O((n + q) log n)` |
