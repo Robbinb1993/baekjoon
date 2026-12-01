@@ -24,6 +24,7 @@ My C++ solutions for [Baekjoon Online Judge](https://www.acmicpc.net/).
 | [11479](https://acmicpc.net/problem/11479) | [Distinct Substrings 2](11479_number_of_distinct_substrings_2.cc) | **Suffix tree** to count distinct substrings from edge lengths | `O(n)` |
 | [13263](https://acmicpc.net/problem/13263) | [Sawing Trees](13263_sawing_trees.cc) | **DP + monotone convex hull trick** for minimum cutting cost | `O(n)` |
 | [13308](https://acmicpc.net/problem/13308) | [Gas Stations](13308_gas_stations.cc) | **Dijkstra** over (city, cheapest fuel price so far), with price limit P | `O(nP + mP log(mP))` |
+| [13334](https://acmicpc.net/problem/13334) | [Railway](13334_railway.cc) | **Sweep line** over sorted starts and ends to count intervals fully covered by a length-`d` segment | `O(n log n)` |
 | [13511](https://acmicpc.net/problem/13511) | [Tree and Queries 2](13511_tree_and_queries_2.cc) | **Binary lifting** for path distances and k-th vertices | `O((n + q) log n)` |
 | [14287](https://acmicpc.net/problem/14287) | [Company Culture 3](14287_company_culture_3.cc) | **Euler tour + Fenwick tree** for point updates and subtree sums of praise | `O(n + q log n)` |
 | [14572](https://acmicpc.net/problem/14572) | [Study Group](14572_study_group.cc) | **Sliding window** over sorted skill levels, counting algorithms known by some but not all members | `O(n log n + nk)` |
@@ -66,6 +67,7 @@ These tags reflect the techniques used here. A solution can appear under more th
 - **Simulation:** [17071](17071_hide_and_seek_5.cc)
 - **Sliding window:** [14572](14572_study_group.cc)
 - **Suffix tree:** [1605](1605_longest_repeated_substring.cc), [9249](9249_longest_common_substring.cc), [11479](11479_number_of_distinct_substrings_2.cc), [16908](16908_longest_common_substring.cc)
+- **Sweep line:** [13334](13334_railway.cc)
 - **Tree DP:** [1693](1693_tree_coloring.cc)
 
 </details>
