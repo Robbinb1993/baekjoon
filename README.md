@@ -17,6 +17,7 @@ My C++ solutions for [Baekjoon Online Judge](https://www.acmicpc.net/).
 | [3197](https://acmicpc.net/problem/3197) | [Swan Lake](3197_swan_lake.cc) | **Multi-source BFS + Union-Find** for incremental connectivity | `O(rc·α(rc))` |
 | [5719](https://acmicpc.net/problem/5719) | [Almost Shortest Path](5719_almost_shortest_path.cc) | **Dijkstra** twice, blocking all shortest-path edges between runs | `O(n² + m log n)` |
 | [8462](https://acmicpc.net/problem/8462) | [Power of an Array](8462_to_power_of_an_array.cc) | **Mo's algorithm** with frequency updates | `O(q log q + (n + q)√n)` |
+| [8986](https://acmicpc.net/problem/8986) | [Telegraph Poles](8986_telegraph_poles.cc) | **Binary search** on adjacent costs to minimize total pole movement over spacings up to `X` | `O(n log X)` |
 | [9249](https://acmicpc.net/problem/9249) | [Longest Common Substring](9249_longest_common_substring.cc) | **Suffix tree** to find the deepest node with suffixes from both strings | `O(n)` |
 | [9373](https://acmicpc.net/problem/9373) | [Getting Through](9373_getting_through.cc) | **Binary search + DFS** to check whether obstacles connect both walls | `O((n + 1)² log(w/ε))` |
 | [10167](https://acmicpc.net/problem/10167) | [Gold Mines](10167_gold_mines.cc) | **Segment tree** for the best x-interval while adding mines in increasing y order from each fixed lower y-bound | `O(n² log n)` |
@@ -24,6 +25,8 @@ My C++ solutions for [Baekjoon Online Judge](https://www.acmicpc.net/).
 | [13263](https://acmicpc.net/problem/13263) | [Sawing Trees](13263_sawing_trees.cc) | **DP + monotone convex hull trick** for minimum cutting cost | `O(n)` |
 | [13308](https://acmicpc.net/problem/13308) | [Gas Stations](13308_gas_stations.cc) | **Dijkstra** over (city, cheapest fuel price so far), with price limit P | `O(nP + mP log(mP))` |
 | [13511](https://acmicpc.net/problem/13511) | [Tree and Queries 2](13511_tree_and_queries_2.cc) | **Binary lifting** for path distances and k-th vertices | `O((n + q) log n)` |
+| [14287](https://acmicpc.net/problem/14287) | [Company Culture 3](14287_company_culture_3.cc) | **Euler tour + Fenwick tree** for point updates and subtree sums of praise | `O(n + q log n)` |
+| [14572](https://acmicpc.net/problem/14572) | [Study Group](14572_study_group.cc) | **Sliding window** over sorted skill levels, counting algorithms known by some but not all members | `O(n log n + nk)` |
 | [15678](https://acmicpc.net/problem/15678) | [Yonsei Aqua Park](15678_yonsei_aqua_park.cc) | **DP + monotonic deque** for the best next jump | `O(n)` |
 | [16908](https://acmicpc.net/problem/16908) | [Longest Common Substring of K Strings](16908_longest_common_substring.cc) | **Suffix tree** with bitmasks to find the deepest node shared by all k strings | `O(n log k)` |
 | [16993](https://acmicpc.net/problem/16993) | [Maximum Subarray Sum Queries](16993_maximum_subarray_sum_queries.cc) | **Segment tree** storing sum, best prefix, suffix, and subarray | `O(n + q log n)` |
@@ -36,17 +39,19 @@ These tags reflect the techniques used here. A solution can appear under more th
 
 - **BFS:** [3197](3197_swan_lake.cc)
 - **Binary lifting:** [13511](13511_tree_and_queries_2.cc)
-- **Binary search:** [9373](9373_getting_through.cc)
+- **Binary search:** [8986](8986_telegraph_poles.cc), [9373](9373_getting_through.cc)
 - **Bitmask DP:** [1006](1006_choragi_the_invader.cc), [1648](1648_grid_fill.cc)
 - **Bitset:** [17071](17071_hide_and_seek_5.cc)
 - **Constructive algorithms:** [2873](2873_rollercoaster.cc)
 - **Convex hull trick:** [13263](13263_sawing_trees.cc)
 - **Coordinate compression:** [10167](10167_gold_mines.cc)
-- **DFS:** [5719](5719_almost_shortest_path.cc), [9373](9373_getting_through.cc)
+- **DFS:** [5719](5719_almost_shortest_path.cc), [9373](9373_getting_through.cc), [14287](14287_company_culture_3.cc)
 - **Dijkstra:** [5719](5719_almost_shortest_path.cc), [13308](13308_gas_stations.cc)
 - **Disjoint set union (DSU):** [3197](3197_swan_lake.cc)
 - **Dominance queries:** [2336](2336_excellent_students.cc)
 - **Dynamic programming:** [1006](1006_choragi_the_invader.cc), [1648](1648_grid_fill.cc), [1693](1693_tree_coloring.cc), [13263](13263_sawing_trees.cc), [15678](15678_yonsei_aqua_park.cc)
+- **Euler tour:** [14287](14287_company_culture_3.cc)
+- **Fenwick tree:** [14287](14287_company_culture_3.cc)
 - **Floyd–Warshall:** [1602](1602_fugitive_monkey.cc)
 - **Geometry:** [2887](2887_svemir.cc), [9373](9373_getting_through.cc)
 - **Longest common substring:** [9249](9249_longest_common_substring.cc), [16908](16908_longest_common_substring.cc)
@@ -59,6 +64,7 @@ These tags reflect the techniques used here. A solution can appear under more th
 - **Monotonic stack:** [3015](3015_oasis_reunion.cc)
 - **Segment tree:** [2336](2336_excellent_students.cc), [10167](10167_gold_mines.cc), [16993](16993_maximum_subarray_sum_queries.cc)
 - **Simulation:** [17071](17071_hide_and_seek_5.cc)
+- **Sliding window:** [14572](14572_study_group.cc)
 - **Suffix tree:** [1605](1605_longest_repeated_substring.cc), [9249](9249_longest_common_substring.cc), [11479](11479_number_of_distinct_substrings_2.cc), [16908](16908_longest_common_substring.cc)
 - **Tree DP:** [1693](1693_tree_coloring.cc)
 
