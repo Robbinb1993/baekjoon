@@ -5,6 +5,8 @@ My C++ solutions for [Baekjoon Online Judge](https://www.acmicpc.net/).
 | Problem | Solution | Approach | Time complexity |
 | --- | --- | --- | --- |
 | [1006](https://acmicpc.net/problem/1006) | [Choragi the Invader](1006_choragi_the_invader.cc) | **Bitmask DP** on a 2×N grid with a first-column mask for wraparound | `O(n)` |
+| [1014](https://acmicpc.net/problem/1014) | [No Cheating](1014_no_cheating.cc) | **Hopcroft–Karp** on seat conflicts between even and odd columns<details><summary>Why subtracting the matching gives the seat count</summary><p>A conflict always spans adjacent columns, so the graph is bipartite by column parity. A valid seating is an independent set. Its complement covers every conflict, and Kőnig's theorem equates the minimum cover size with the maximum matching size. Subtract the matching size from the number of usable seats.</p></details> | `O(rc√(rc))` |
+| [1280](https://acmicpc.net/problem/1280) | [Planting Trees](1280_planting_trees.cc) | **Segment tree** for counts and coordinate sums of earlier trees<details><summary>How the aggregate gives the planting cost</summary><p>For a new tree at `x`, let `cL` and `sL` be the count and coordinate sum at or to the left of `x`. Their total distance is `x·cL − sL`. The right side contributes `sR − x·cR`, using the full totals minus the left aggregate. Multiply the costs modulo 1,000,000,007 starting with the second tree.</p></details> | `O(U + n log U)` for `U` coordinate slots |
 | [1420](https://acmicpc.net/problem/1420) | [Don't Go to School](1420_dont_go_to_school.cc) | **Max flow** with vertex splitting and Ford–Fulkerson for a minimum vertex cut<details><summary>Why max flow counts the tiles to block</summary><p>Split each blockable tile into an entrance and an exit joined by an edge of capacity 1. For nonadjacent endpoints, max flow counts paths that share no intermediate tiles, and max-flow min-cut gives the same number of tiles needed to block every route.</p></details> | `O(rc)` |
 | [1602](https://acmicpc.net/problem/1602) | [Fugitive Monkey](1602_fugitive_monkey.cc) | **Floyd–Warshall** in increasing holdup order<details><summary>Why processing holdup times in order works</summary><p>For active endpoints, consider only paths through vertices activated so far. `dist` is the shortest distance among those paths. `distWithHoldup` is the lowest total cost so far: path length plus the largest holdup on that same path.</p><p>Activate vertices in order of increasing holdup time. For each new vertex `k`, update `dist[u][v] = min(dist[u][v], dist[u][k] + dist[k][v])`. Then, for active endpoints, try the updated `dist[u][v] + holdup[k]` against the best total cost so far.</p><p>If the shortest path avoids `k` entirely, it was already available at an earlier step that added no more than `holdup[k]` to its length. A path first becomes eligible when all its vertices are active, including both endpoints. At that step, the newly activated vertex has the largest holdup on the path. Once all vertices are active, the best total cost so far is the global optimum.</p></details> | `O(n³ + m + q)` |
 | [1605](https://acmicpc.net/problem/1605) | [Longest Repeated Substring](1605_longest_repeated_substring.cc) | **Suffix tree** to find the deepest internal node | `O(n)` |
@@ -21,10 +23,12 @@ My C++ solutions for [Baekjoon Online Judge](https://www.acmicpc.net/).
 | [9249](https://acmicpc.net/problem/9249) | [Longest Common Substring](9249_longest_common_substring.cc) | **Suffix tree** to find the deepest node with suffixes from both strings | `O(n)` |
 | [9373](https://acmicpc.net/problem/9373) | [Getting Through](9373_getting_through.cc) | **Binary search + DFS** to check whether obstacles connect both walls | `O((n + 1)² log(w/ε))` |
 | [10167](https://acmicpc.net/problem/10167) | [Gold Mines](10167_gold_mines.cc) | **Segment tree** for the best x-interval while adding mines in increasing y order from each fixed lower y-bound | `O(n² log n)` |
+| [10265](https://acmicpc.net/problem/10265) | [MT](10265_MT.cc) | **Functional graph + knapsack DP** with a range of choices per component<details><summary>Why each component offers a range of group sizes</summary><p>Each component has one directed cycle. Inviting anyone in the component forces the whole cycle to attend. Once the cycle is selected, add people one at a time in outward order from the cycle so each person's dependency is already selected. Thus a component contributes either zero people or any count from its cycle length to its full size.</p></details> | `O(nk)` for a bus with `k` seats |
 | [11479](https://acmicpc.net/problem/11479) | [Distinct Substrings 2](11479_number_of_distinct_substrings_2.cc) | **Suffix tree** to count distinct substrings from edge lengths | `O(n)` |
 | [13263](https://acmicpc.net/problem/13263) | [Sawing Trees](13263_sawing_trees.cc) | **DP + monotone convex hull trick** for minimum cutting cost | `O(n)` |
 | [13308](https://acmicpc.net/problem/13308) | [Gas Stations](13308_gas_stations.cc) | **Dijkstra** over (city, cheapest fuel price so far), with price limit P | `O(nP + mP log(mP))` |
 | [13334](https://acmicpc.net/problem/13334) | [Railway](13334_railway.cc) | **Sweep line** over sorted starts and ends to count intervals fully covered by a length-`d` segment | `O(n log n)` |
+| [13504](https://acmicpc.net/problem/13504) | [XOR Sum](13504_xor_sum.cc) | **Prefix XOR + greedy bit selection** with hash sets of masked prefixes<details><summary>Why the hash lookup can choose each bit</summary><p>A subarray XOR is the XOR of two prefix XORs. Test bits from most to least significant, keeping the already chosen higher bits. For a tentative value `candidate`, a masked prefix `v` can produce it exactly when the same set contains `candidate ^ v`.</p></details> | Expected `O(nB)` per test case for `B = 31` bits |
 | [13511](https://acmicpc.net/problem/13511) | [Tree and Queries 2](13511_tree_and_queries_2.cc) | **Binary lifting** for path distances and k-th vertices | `O((n + q) log n)` |
 | [14287](https://acmicpc.net/problem/14287) | [Company Culture 3](14287_company_culture_3.cc) | **Euler tour + Fenwick tree** for point updates and subtree sums of praise | `O(n + q log n)` |
 | [14572](https://acmicpc.net/problem/14572) | [Study Group](14572_study_group.cc) | **Sliding window** over sorted skill levels, counting algorithms known by some but not all members | `O(n log n + nk)` |
@@ -41,6 +45,7 @@ These tags reflect the techniques used here. A solution can appear under more th
 - **BFS:** [3197](3197_swan_lake.cc)
 - **Binary lifting:** [13511](13511_tree_and_queries_2.cc)
 - **Binary search:** [8986](8986_telegraph_poles.cc), [9373](9373_getting_through.cc)
+- **Bipartite matching:** [1014](1014_no_cheating.cc)
 - **Bitmask DP:** [1006](1006_choragi_the_invader.cc), [1648](1648_grid_fill.cc)
 - **Bitset:** [17071](17071_hide_and_seek_5.cc)
 - **Constructive algorithms:** [2873](2873_rollercoaster.cc)
@@ -50,11 +55,13 @@ These tags reflect the techniques used here. A solution can appear under more th
 - **Dijkstra:** [5719](5719_almost_shortest_path.cc), [13308](13308_gas_stations.cc)
 - **Disjoint set union (DSU):** [3197](3197_swan_lake.cc)
 - **Dominance queries:** [2336](2336_excellent_students.cc)
-- **Dynamic programming:** [1006](1006_choragi_the_invader.cc), [1648](1648_grid_fill.cc), [1693](1693_tree_coloring.cc), [13263](13263_sawing_trees.cc), [15678](15678_yonsei_aqua_park.cc)
+- **Dynamic programming:** [1006](1006_choragi_the_invader.cc), [1648](1648_grid_fill.cc), [1693](1693_tree_coloring.cc), [10265](10265_MT.cc), [13263](13263_sawing_trees.cc), [15678](15678_yonsei_aqua_park.cc)
 - **Euler tour:** [14287](14287_company_culture_3.cc)
 - **Fenwick tree:** [14287](14287_company_culture_3.cc)
 - **Floyd–Warshall:** [1602](1602_fugitive_monkey.cc)
+- **Functional graphs:** [10265](10265_MT.cc)
 - **Geometry:** [2887](2887_svemir.cc), [9373](9373_getting_through.cc)
+- **Knapsack DP:** [10265](10265_MT.cc)
 - **Longest common substring:** [9249](9249_longest_common_substring.cc), [16908](16908_longest_common_substring.cc)
 - **Lowest common ancestor (LCA):** [13511](13511_tree_and_queries_2.cc)
 - **Max flow / min cut:** [1420](1420_dont_go_to_school.cc)
@@ -63,7 +70,8 @@ These tags reflect the techniques used here. A solution can appear under more th
 - **Mo's algorithm:** [8462](8462_to_power_of_an_array.cc)
 - **Monotonic deque:** [15678](15678_yonsei_aqua_park.cc)
 - **Monotonic stack:** [3015](3015_oasis_reunion.cc)
-- **Segment tree:** [2336](2336_excellent_students.cc), [10167](10167_gold_mines.cc), [16993](16993_maximum_subarray_sum_queries.cc)
+- **Prefix XOR:** [13504](13504_xor_sum.cc)
+- **Segment tree:** [1280](1280_planting_trees.cc), [2336](2336_excellent_students.cc), [10167](10167_gold_mines.cc), [16993](16993_maximum_subarray_sum_queries.cc)
 - **Simulation:** [17071](17071_hide_and_seek_5.cc)
 - **Sliding window:** [14572](14572_study_group.cc)
 - **Suffix tree:** [1605](1605_longest_repeated_substring.cc), [9249](9249_longest_common_substring.cc), [11479](11479_number_of_distinct_substrings_2.cc), [16908](16908_longest_common_substring.cc)
